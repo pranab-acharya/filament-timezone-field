@@ -13,7 +13,7 @@ trait HasTimezoneType
 
     public function timezoneType(?string $type): static
     {
-        $this->timezoneType = strtoupper($type);
+        $this->timezoneType = $type === null ? null : strtoupper($type);
 
         return $this;
     }

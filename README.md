@@ -8,16 +8,21 @@ A timezone select field for Laravel Filament.
 
 ## Version Compatibility
 
- Filament   | Filament Timezone Field | Documentation
-:-----------|:-------------------|:--------------
-3.x/4.x/5.x | 3.x                | Current
-2.x         | 2.x                | [Check the docs](https://github.com/TappNetwork/filament-timezone-field/tree/2.x)
+ Filament   | Laravel          | Filament Timezone Field | Documentation
+:-----------|:-----------------|:------------------------|:--------------
+4.x         | 11.28+ / 12 / 13 | 4.x                     | Current
+3.x         | -                | 3.x                     | [Check the docs](https://github.com/TappNetwork/filament-timezone-field/tree/3.x)
+2.x         | -                | 2.x                     | [Check the docs](https://github.com/TappNetwork/filament-timezone-field/tree/2.x)
+
+### Upgrading from 3.x
+
+Version 4.x requires Filament `^4.0`, Laravel `^11.28|^12.0|^13.0` and PHP `^8.2`. The `TimezoneSelect` field, `TimezoneColumn` column, `TimezoneSelectFilter` filter, `Region` enum and all their methods are unchanged, so no code changes are needed in the package's own API. In your own forms, remember that Filament 4 uses `Filament\Schemas\Schema` instead of `Filament\Forms\Form` (see the [Filament upgrade guide](https://filamentphp.com/docs/4.x/upgrade-guide)).
 
 
 ## Installation
 
 ```bash
-composer require tapp/filament-timezone-field:"^3.0"
+composer require tapp/filament-timezone-field:"^4.0"
 ```
 
 ## Usage
@@ -27,12 +32,13 @@ composer require tapp/filament-timezone-field:"^3.0"
 Add to your Filament resource:
 
 ```php
+use Filament\Schemas\Schema;
 use Tapp\FilamentTimezoneField\Forms\Components\TimezoneSelect;
 
-public static function form(Form $form): Form
+public static function form(Schema $schema): Schema
 {
-    return $form
-        ->schema([
+    return $schema
+        ->components([
             // ...
             TimezoneSelect::make('timezone'),
             // ...
@@ -55,12 +61,13 @@ To change the language of displayed timezones, use the `->language()` method pas
 To use GMT instead of UTC (default is UTC), add the `->timezoneType('GMT')` method:
 
 ```php
+use Filament\Schemas\Schema;
 use Tapp\FilamentTimezoneField\Forms\Components\TimezoneSelect;
 
-public static function form(Form $form): Form
+public static function form(Schema $schema): Schema
 {
-    return $form
-        ->schema([
+    return $schema
+        ->components([
             // ...
             TimezoneSelect::make('timezone')
                 ->timezoneType('GMT'),
@@ -115,15 +122,16 @@ TimezoneSelect::make('timezone')
 ```
 
 > [!TIP]
-> All [Filament select field](https://filamentphp.com/docs/2.x/forms/fields#select) methods are available to use:
+> All [Filament select field](https://filamentphp.com/docs/4.x/forms/select) methods are available to use:
 > 
 > ```php
+> use Filament\Schemas\Schema;
 > use Tapp\FilamentTimezoneField\Forms\Components\TimezoneSelect;
 >
-> public static function form(Form $form): Form
+> public static function form(Schema $schema): Schema
 > {
->    return $form
->        ->schema([
+>    return $schema
+>        ->components([
 >            // ...
 >            TimezoneSelect::make('timezone')
 >                ->searchable()
@@ -138,12 +146,13 @@ Optionally, hide either timezone offsets or timezone names, depending on your us
 ![Filament Timezone Display Options](https://raw.githubusercontent.com/TappNetwork/filament-timezone-field/3.x/docs/hide-timezone-offset.png)
 
 ```php
+use Filament\Schemas\Schema;
 use Tapp\FilamentTimezoneField\Forms\Components\TimezoneSelect;
 
-public static function form(Form $form): Form
+public static function form(Schema $schema): Schema
 {
-    return $form
-        ->schema([
+    return $schema
+        ->components([
             // ...
             TimezoneSelect::make('timezone')
                 ->hideNames(),
@@ -153,12 +162,13 @@ public static function form(Form $form): Form
 ```
 
 ```php
+use Filament\Schemas\Schema;
 use Tapp\FilamentTimezoneField\Forms\Components\TimezoneSelect;
 
-public static function form(Form $form): Form
+public static function form(Schema $schema): Schema
 {
-    return $form
-        ->schema([
+    return $schema
+        ->components([
             // ...
             TimezoneSelect::make('timezone')
                 ->hideOffset(),
@@ -170,12 +180,13 @@ public static function form(Form $form): Form
 Optionally, hydrate the field with the timezone from the user's browser. If there is already a value, it will not be overridden.
 
 ```php
+use Filament\Schemas\Schema;
 use Tapp\FilamentTimezoneField\Forms\Components\TimezoneSelect;
 
-public static function form(Form $form): Form
+public static function form(Schema $schema): Schema
 {
-    return $form
-        ->schema([
+    return $schema
+        ->components([
             // ...
             TimezoneSelect::make('timezone')
                 ->getTimezoneFromBrowser()
