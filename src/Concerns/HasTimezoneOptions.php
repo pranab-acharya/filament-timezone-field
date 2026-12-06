@@ -40,8 +40,8 @@ trait HasTimezoneOptions
     public function getTimezones(): array
     {
         $timezones = match (true) {
-            ! empty($this->byCountry) => $this->listTimezonesByCountry($this->byCountry),
-            ! empty($this->byRegion) => $this->listTimezonesByRegion($this->byRegion),
+            ! empty($this->getByCountry()) => $this->listTimezonesByCountry($this->getByCountry()),
+            ! empty($this->getByRegion()) => $this->listTimezonesByRegion($this->getByRegion()),
             default => $this->listAllTimezones(),
         };
 
